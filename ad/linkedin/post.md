@@ -1,69 +1,100 @@
-# TypeLab: LinkedIn post
+# TypeLab: LinkedIn posts
 
 What's in this folder:
 
-- `TypeLab-LinkedIn-carousel.pdf`: 7 pages at 4:5. In LinkedIn, choose **Add a document** and upload it to make a swipeable carousel.
-- `slides/TypeLab-01.png` to `TypeLab-07.png`: the same slides as 2160×2700 images (portfolio, Behance, Instagram).
-- `source/`: what the slides are built from. Every letter on them is drawn by TypeLab's own engine. To change the wording, edit `build.mts`, then run it and `capture.mjs` (instructions at the top of each file).
+- The first post went up with the full demo, `../Amibes-Display-demo.mp4` (3:29, 16:9). Its thumbnail was the editor with the finished Amibes Display and the Effects panel (the same picture as `source/img/editor.png`; the recording itself opens on a blank screen).
+- `TypeLab-LinkedIn-carousel.pdf`: an 8-slide carousel at 4:5 for the second post (a post takes images or one video, not both; **Add a document** makes the PDF a swipeable carousel). Its slides follow the first post as it went up: the hook, TypeLab in a line, the four bullets (with History, the construction grid, Points and Only one letter shown), and why I built it with what I learned.
+- `slides/TypeLab-01.png` to `TypeLab-08.png`: the same slides as 2160×2700 images (portfolio, Behance, Instagram).
+- `video/TypeLab-LinkedIn-video.mp4`: a one-minute cut of the demo (59 seconds, the whole screen, one short caption per step, typelab.ink on its last frame), with `video/TypeLab-LinkedIn-video-cover.png`, for a shorter post later.
+- `source/`: what the slides and the cut are made from. Every specimen on the slides is drawn by TypeLab's own engine; the app is shown in real screenshots (`source/img/`: Lineup's T on its construction grid with a serif lit, the editor from the demo; History after slide 4's steps, a c on its construction grid and in Points with Only c, taken from a test server; My designs and the Export window). To change the wording, edit `build.mts`, then run it and `capture.mjs` (instructions at the top of each file). The one-minute cut is made by `source/video/video.mjs` (its captions and timings are at the top).
 
 ---
 
-## The post (English)
+## The first post, as it went up (with the video)
 
-I couldn't find the font in my head. So I built a tool to make it.
+```
+AI is changing what it means to be a designer. After hearing all the noise about Claude Code and other tools, I knew it was time to give it a try. 1 month (and almost 1000 Github contributions) later, I'm excited to share my first AI-native project, TypeLab. TypeLab is a font design tool that allows you to rapidly prototype new font designs.
 
-This summer, as a junior graphic designer on Clayco's Branding Experience team, I was researching new letterforms for a project. Drawing each idea by hand took days. Downloading fonts to compare only showed me what already existed.
+With TypeLab you can:
+- Start from 22 original typefaces
+- Reshape every letter with 55 controls, or redraw any letter point by point
+- Add effects like halftone, pixels and rough print edges
+- Keep your fonts in one library, choose the weights and italics for each family, and export .otf fonts, SVG letters or design files
 
-So in October, I gave myself one month to build the tool I wished I had.
+I was motivated to build TypeLab by the challenges I've faced throughout my design career in designing typefaces. The most difficult step is always developing a coherent initial vision for the design, which TypeLab helps you overcome.
 
-Meet TypeLab 👉 typelab.ink
-
-Move a slider and every letter redraws, live. Start from one of 22 original typefaces, then shape width, contrast, curves, corners and stroke ends, down to the form of a single "a". Add halftone, pixels or rough print edges. Fine-tune any letter point by point. Then export a real .otf family you can install and use anywhere.
-
-I built it with Claude Code. The first version came fast. Making it reliable didn't: with near-endless combinations, letters could break in near-endless ways. So I had TypeLab test itself, 5,000 random setting mixes per round, until broken designs went from 149 to almost zero. Then I still checked every letter by eye.
-
-My biggest takeaway: AI can turn a designer's idea into a real product, but design judgment is what makes it good.
-
-It's free to try. What would you design with it? 👇
-
-#TypeDesign #Typography #GraphicDesign #ProductDesign #AI #ClaudeCode
+As someone with expertise in traditional design tools like Figma, Blender, the Adobe suite, etc., one thing is clear to me. There has never been an easier time to express your creative vision this vividly and quickly. The rigorous design taste that I developed before AI will continue to be useful in the future.
+```
 
 ---
 
-## 한국어 (참고용: 위 영어 글과 같은 내용)
+## The second post, with the carousel
 
-머릿속에 있는 폰트를 찾을 수 없었어요. 그래서 그걸 만드는 툴을 직접 만들었습니다.
+A follow-up, not a repeat: the first post introduced TypeLab, this one shows how it works, in the same plain voice. Change "Last week" to match when the first post went up ("Earlier this week" if it's the same week).
 
-이번 여름, Clayco 브랜딩 익스피리언스 팀의 주니어 그래픽 디자이너로서 한 프로젝트를 위해 새로운 글자꼴을 리서치하고 있었어요. 아이디어 하나를 손으로 그리는 데 며칠이 걸렸고, 폰트를 내려받아 비교하면 이미 있는 것만 보였죠.
+```
+Last week I introduced TypeLab, the font design tool I built in a month with AI.
+Here's a closer look at how it works.
 
-그래서 10월 한 달 동안, 제가 갖고 싶었던 바로 그 툴을 만들었습니다.
+→ Start from 22 original typefaces
+→ Reshape every letter with 55 controls, and go back to any step in History
+→ Redraw any letter on its construction grid, or point by point
+→ Add effects like halftone, pixels and rough print edges
+→ Keep your fonts in one library and export real .otf fonts
 
-TypeLab을 소개합니다 👉 typelab.ink
+A detail type designers might like: drag one line or circle of a letter's construction grid, and every letter built on it follows.
 
-슬라이더를 움직이면 모든 글자가 실시간으로 다시 그려져요. 22개의 오리지널 서체 중 하나에서 시작해 너비, 대비, 곡선, 모서리, 획 끝, 그리고 a 한 글자의 형태까지 다듬을 수 있어요. 하프톤, 픽셀, 거친 인쇄 질감 같은 효과도 더하고, 글자를 점 단위로 고친 뒤, 설치해서 어디서든 쓸 수 있는 .otf 폰트 패밀리로 내보낼 수 있어요.
+The hardest part of starting a typeface has always been finding a coherent first direction. TypeLab is my answer to that.
 
-개발은 Claude Code와 함께 했습니다. 첫 버전은 빨리 나왔지만, 안정적으로 만드는 건 달랐어요. 조합이 거의 무한하니 글자가 깨지는 방법도 거의 무한했거든요. 그래서 TypeLab이 스스로를 테스트하게 했어요. 라운드마다 5,000개의 무작위 설정 조합을 돌려, 깨진 디자인이 149개에서 거의 0개가 될 때까지요. 그리고 마지막엔 결국 제 눈으로 모든 글자를 직접 확인했습니다.
+Which feature would you try first?
 
-가장 크게 배운 점: AI는 디자이너의 아이디어를 실제 제품으로 만들어 주지만, 그걸 좋게 만드는 건 디자인 판단력이에요.
+#TypeDesign #Typography #GraphicDesign #AI #ProductDesign
+```
 
-무료로 써볼 수 있어요. 여러분이라면 무엇을 디자인하실 건가요? 👇
+**The document's title** (shown above the carousel): `TypeLab: a closer look`
+
+**The first comment** (right after posting; the only link):
+
+```
+Try TypeLab in your browser 👉 typelab.ink
+```
+
+### 한국어 (참고용: 위 영어 글과 같은 내용)
+
+지난주에 AI로 한 달 만에 만든 폰트 디자인 툴 TypeLab을 소개했어요. 이번엔 어떻게 작동하는지 자세히 보여드릴게요.
+
+→ 22개의 오리지널 서체에서 시작
+→ 55개의 컨트롤로 모든 글자를 다듬고, History로 어느 단계로든 되돌아가기
+→ 구성 그리드나 점 단위로 어떤 글자든 다시 그리기
+→ 하프톤, 픽셀, 거친 인쇄 가장자리 같은 효과
+→ 폰트를 한 라이브러리에 모아 실제 .otf로 내보내기
+
+타입 디자이너가 좋아할 만한 디테일: 글자의 구성 그리드에서 선이나 원 하나를 끌면, 같은 그리드로 만든 글자들이 모두 함께 바뀌어요.
+
+서체를 시작할 때 가장 어려운 건 늘 일관된 첫 방향을 찾는 일이었어요. TypeLab은 그에 대한 제 답이에요.
+
+어떤 기능을 가장 먼저 써보고 싶으세요?
+
+첫 댓글: 브라우저에서 써보세요 👉 typelab.ink
 
 ---
 
-## Posting tips
+## Posting it, for reach
 
-- **First lines:** only the first two or three lines show before "…see more", so the post opens on the same hook as slide 1.
-- **The link:** LinkedIn tends to show posts with outside links to fewer people. If you like, take typelab.ink out of the body and post it as the first comment ("Try it here 👉 typelab.ink"). It's on the last slide either way.
-- **Document title** (LinkedIn asks for one when you upload the PDF): `I built a font design tool in one month`
-- **Reply to early comments** in the first hour; that is when LinkedIn decides how widely to show a post.
-- **Your demo video** (`ad/Amibes-Display-demo.mp4`): one post can't hold both a document and a video, so share it a few days later as a follow-up ("Here's TypeLab in action, start to finish").
+- **How:** start a post, choose **Add a document**, upload `TypeLab-LinkedIn-carousel.pdf` and give it the title above.
+- **When:** a weekday morning (Tuesday to Thursday, about 8 to 10 a.m.) in the time zone where most of your network is, four to seven days after the first post, so the two don't split each other's reach (a post gets most of its views in its first two or three days). Avoid holiday weekends.
+- **No link in the body:** LinkedIn tends to show posts with outside links to fewer people. Put typelab.ink in the first comment, right after posting.
+- **The first hour:** reply to every comment, ideally with a question back, so the conversation keeps going; that is when LinkedIn decides how widely to show a post.
+- **Tell a few people:** colleagues and friends who comment early (a sentence, not only a like) help most.
+- **Hashtags:** three to five is enough; more doesn't help.
 
-## Alt text, slide by slide (for an image upload)
+## Alt text for the slides (if you use them as images elsewhere)
 
-1. The word "Design" in four fonts I made with TypeLab: Ink Trap Display, Hand Hex, Nodes and My Chunky Rounded. Headline: I couldn't find the font in my head. So I built a tool to make it.
-2. The problem: a letter a being drawn point by point in Illustrator next to my type specimen sheets, and a moodboard of existing fonts with notes like "too stiff" and "close, not quite".
-3. The idea: the word "Galaxy" changing step by step as controls stack up: a starting typeface, then Facets, Weight, Slant and an Inline fill.
-4. The My designs page in TypeLab with twelve saved fonts (Amibes Display, Extended, Ink Trap Display, Octagon, Halftone Blackletter, Pixels, Hand Hex, Vogue, Nodes, Groovy, My Chunky Rounded, Poster), each shown in its own letters.
-5. TypeLab's Export window with five styles of Amibes Display picked, and the same font open in macOS Font Book, ready to install.
-6. Built with AI in a month: a chart of broken designs found per test round, falling from 149 to 0.
-7. "If you can design one thing, you can design everything." set in Ink Trap Display. AI turned my idea into a product; design judgment made it good. typelab.ink.
+1. TypeLab's editor with the T of its own logo on its construction grid, teal lines shared with E, F, H, I and L and pink lines of its own; the pointer rests on the foot serif, and both serifs light up pale yellow. Headline: AI is changing what it means to be a designer.
+2. Meet TypeLab, my first AI-native project: a font design tool that lets you rapidly prototype new font designs. A screenshot of the editor with Amibes Display, a font I made in it. Built in 1 month, with about 1,000 GitHub contributions.
+3. Start from 22 original typefaces: the names of TypeLab's 22 fonts, each set in its own letters, from Mainline and Parlance to Serenade and Cathedral.
+4. Reshape every letter with 55 controls: the word "Typography" on the Soft Slab card as the a and g change form, then Width, Facets and Slant are moved; beside it, the History menu with each of those steps, any of which the font can go back to.
+5. Redraw any letter, on its grid or point by point: the editor with a c's construction grid, a circle under the pointer and the tip "Drag to resize this circle and the curve on it, in a d e g o q too"; and the same c in Points with Only c on, one point picked with its handles.
+6. Add effects like halftone, pixels and rough print edges: the word "Type" with twelve effects: halftone, pixels, rough edges, dots, hexagons, blobs, liquid, lines, shadow, outline, wireframe and slice.
+7. One library, real fonts out: the My designs page with twelve saved fonts, and the Export window with five styles of Amibes Display picked, ready to download as .otf fonts, SVG letters or a design file.
+8. Why I built it: the hardest step is always a coherent first vision, with the word "Vision" tried six ways and one marked "this one". Then what I learned: next to Figma, Blender and the Adobe suite, plus AI, there has never been an easier time to express your creative vision this vividly and quickly; the rigorous design taste I developed before AI will continue to be useful in the future. typelab.ink.
