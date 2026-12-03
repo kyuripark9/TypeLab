@@ -17,7 +17,7 @@ export interface WordOpts {
   /** room above the baseline and below it, in cap heights */ top?: number; bot?: number;
   /** crop to the ink left and right (else the advance) */ tight?: boolean;
   cls?: string; style?: string;
-  /** extra SVG drawn under the letters, in font units (y down) */ under?: (f: ReturnType<typeof buildFont>, x0: number, glyphs: Placed[]) => string;
+  /** extra SVG drawn under the letters, in font units (y down) */ under?: (f: ReturnType<typeof buildFont>, x0: number) => string;
   over?: (f: ReturnType<typeof buildFont>, glyphs: Placed[]) => string;
 }
 export interface Placed { ch: string; x: number; g: NonNullable<ReturnType<ReturnType<typeof buildFont>['glyph']>> }
@@ -43,7 +43,7 @@ export function word(p: Params, text: string, cap: number, o: WordOpts = {}) {
   if (!o.tight || !isFinite(x0)) { x0 = 0; x1 = line?.width ?? 0; }
   const C = f.m.cap, top = (o.top ?? 1.2) * C, bot = (o.bot ?? 0.35) * C, s = cap / C;
   const w = (x1 - x0) * s, h = (top + bot) * s;
-  const under = o.under ? o.under(f, x0, placed) : '', over = o.over ? o.over(f, placed) : '';
+  const under = o.under ? o.under(f, x0) : '', over = o.over ? o.over(f, placed) : '';
   return {
     w, h,
     svg: `<svg class="w ${o.cls ?? ''}" style="${o.style ?? ''}" width="${r1(w)}" height="${r1(h)}" viewBox="${r1(x0)} ${r1(-top)} ${r1(x1 - x0)} ${r1(top + bot)}" overflow="visible" aria-hidden="true">${under}<g fill="currentColor">${body}</g>${over}</svg>`

@@ -1,8 +1,7 @@
 /* The LinkedIn carousel: eight 1080×1350 slides that follow the post as it went up with the video (ad/linkedin/post.md,
    "AI is changing what it means to be a designer"): the hook, TypeLab in a line, its four bullets (22 typefaces, 55
    controls and History, the construction grid and Points, effects, library and export), and why I built it with what I learned. In TypeLab's own look
-   (cream graph paper, warm ink, one lemon highlighter, a hot red for a note in the margin, which also marks by hand
-   what a slide points at: an arrow to a part of the app, a ring round a letter that changed, a magnifier); every specimen drawn by
+   (cream graph paper, warm ink, one lemon highlighter, a hot red for a note in the margin); every specimen drawn by
    TypeLab's engine, and the app shown in real screenshots, whole. Made to be read on a phone, where a slide shows
    about 390 px wide: one idea a slide, titles about 80 to 90 px, nothing under 20 px, and a line at the foot of each
    slide that gives a reason to swipe to the next. Writes slides.html beside this file; capture.mjs turns it into
@@ -12,7 +11,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildFont, card, design, word, type Placed } from './letters.mts';
+import { buildFont, card, design, word } from './letters.mts';
 import { CONTROLS, choicesOff, controlOff, type ControlKey } from '../../../shared/content/controls.ts';
 import type { Params } from '../../../shared/params/index.ts';
 
@@ -53,48 +52,6 @@ function fit(p: Params, text: string, cap: number, max: number) {
 const pin = (n: number, x: number, y: number) => `<span class="pinmark" style="left:${x}%;top:${y}%">${n}</span>`;
 const legend = (items: string[], start = 1) => `<ol class="legend">${items.map((t, i) => `<li><span class="pinmark">${i + start}</span>${t}</li>`).join('')}</ol>`;
 
-/* Marks drawn by hand over a slide, in the margin note's red, pointing at what the slide is about: an arrow, a ring
-   round a detail, a line, and the note that goes with them. Each line is drawn twice, first wide in the paper's colour,
-   so it reads over a busy screenshot as well as on the paper. */
-type Pt = [number, number];
-const f1 = (n: number) => +n.toFixed(1);
-/** An arrow from a to b, bowed to its left by `bend` (a share of its length; less than 0 bows it right), its head at b. */
-function arrow(a: Pt, b: Pt, bend = 0.2, head = 17) {
-  const [x1, y1] = a, [x2, y2] = b;
-  const cx = (x1 + x2) / 2 + (y2 - y1) * bend, cy = (y1 + y2) / 2 - (x2 - x1) * bend;
-  const tl = Math.hypot(x2 - cx, y2 - cy), bx = (cx - x2) / tl, by = (cy - y2) / tl, t = 0.5;
-  const side = (k: number) => `${f1(x2 + head * (bx * Math.cos(k * t) - by * Math.sin(k * t)))} ${f1(y2 + head * (bx * Math.sin(k * t) + by * Math.cos(k * t)))}`;
-  return `M${f1(x1)} ${f1(y1)}Q${f1(cx)} ${f1(cy)} ${f1(x2)} ${f1(y2)}M${side(1)}L${f1(x2)} ${f1(y2)}L${side(-1)}`;
-}
-/** A ring round (cx, cy), rx by ry, drawn once round and a little past where it began, as a pen does. */
-function ring(cx: number, cy: number, rx: number, ry: number, tilt = -8) {
-  const n = 32, a0 = -2.3, sweep = 2 * Math.PI * 1.1, r = tilt * Math.PI / 180;
-  const pts: Pt[] = [];
-  for (let i = 0; i <= n; i++) {
-    const t = a0 + sweep * i / n, k = 1 + 0.04 * Math.sin(3 * t) + 0.07 * i / n;
-    const x = Math.cos(t) * rx * k, y = Math.sin(t) * ry * k;
-    pts.push([cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]);
-  }
-  let d = `M${f1(pts[0][0])} ${f1(pts[0][1])}`;
-  for (let i = 1; i < n; i++) d += `Q${f1(pts[i][0])} ${f1(pts[i][1])} ${f1((pts[i][0] + pts[i + 1][0]) / 2)} ${f1((pts[i][1] + pts[i + 1][1]) / 2)}`;
-  return d + `L${f1(pts[n][0])} ${f1(pts[n][1])}`;
-}
-/** A glyph's ink, left to right and top to bottom, in font units where `word` set it (its points run y up, the drawing y down). */
-function inkBox(it: Placed) {
-  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-  for (const c of it.g.cmds) for (let i = 1; i + 1 < c.length; i += 2) {
-    const x = (c[i] as number) + it.x, y = -(c[i + 1] as number);
-    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-  }
-  return { x0, x1, y0, y1 };
-}
-const line = (a: Pt, b: Pt) => `M${f1(a[0])} ${f1(a[1])}L${f1(b[0])} ${f1(b[1])}`;
-/** The pen's lines, w by h px over the thing they mark (a screenshot, a sheet), and the dashed ones; the halo only where they cross a picture. */
-const marks = (w: number, h: number, pen: string[], dashed: string[] = [], halo = true) => `<svg class="marks" width="${f1(w)}" height="${f1(h)}" viewBox="0 0 ${f1(w)} ${f1(h)}" aria-hidden="true">`
-  + `${halo ? `<path class="mk-halo" d="${[...pen, ...dashed].join('')}"/>` : ''}${dashed.length ? `<path class="mk-pen mk-dash" d="${dashed.join('')}"/>` : ''}<path class="mk-pen" d="${pen.join('')}"/></svg>`;
-/** A note in the margin's handwriting, its top left at (x, y) px, turned a little as written. */
-const note = (x: number, y: number, text: string, turn = -4, cls = '') => `<span class="note mnote ${cls}" style="left:${f1(x)}px;top:${f1(y)}px;transform:rotate(${turn}deg)">${text}</span>`;
-
 /* ---------- 01 The hook: the T of TypeLab's logo in the inspector, on its construction grid, the pointer on a serif ---------- */
 function hook() {
   // img/tgrid.png: the design Lineup (the logo's face) opened in the app, T in Parts with its construction grid, the
@@ -106,20 +63,13 @@ function hook() {
   'Here&rsquo;s what I built &rarr;', 'hook');
 }
 
-/* ---------- 02 Meet TypeLab: a month, almost a thousand contributions, the editor as it is, its parts noted ---------- */
+/* ---------- 02 Meet TypeLab: a month, almost a thousand contributions, the editor as it is ---------- */
 function meet() {
-  // the editor's four parts, noted in the empty canvas: the pages of controls on the left, the text typed above the
-  // canvas, the page's own settings on the right, and every letter along the foot (px of the screenshot as shown, 936 wide)
-  const tour = marks(936, 526.5, [
-    arrow([158, 336], [102, 214], -0.25), arrow([640, 312], [704, 196], 0.22),
-    arrow([572, 124], [512, 66], 0.2), arrow([318, 428], [372, 480], 0.25)
-  ]) + note(168, 312, '55 controls') + note(390, 316, 'each page&rsquo;s settings', -3)
-    + note(522, 126, 'type anything', -3) + note(326, 392, 'every letter, live', -2);
   return slide(2, `
   ${label('Meet TypeLab')}
   <h2>My first <span class="mk">AI-native</span> project.</h2>
   <p class="body">A font design tool that lets you rapidly prototype new font designs.</p>
-  <figure class="shot full"><img src="img/editor.png" alt="">${tour}</figure>
+  <figure class="shot full"><img src="img/editor.png" alt=""></figure>
   <div class="stats">
     <div><b>1</b><span>month</span></div>
     <div><b>~1,000</b><span>GitHub contributions</span></div>
@@ -164,35 +114,11 @@ async function controls() {
   let sets: string[] = [];
   for (const [, , add] of steps) { sets = [...sets, ...add]; ps.push(await look('softslab', sets)); }
   const cap = Math.min(...ps.map(p => fit(p, 'Typography', 64, 560)));
-  // what each step changed, marked on its word in the pen's red (font units, y down; `px` turns pixels into them): the a
-  // and g ringed where they change form and a corner Facets cut (under the ink, so the letters stay whole), how far
-  // Width carried the word past the one before, and the angle Slant leans the stems
-  let before = 0;
-  const changed = (i: number, layer: 'under' | 'over') => (f: ReturnType<typeof buildFont>, glyphs: Placed[]) => {
-    const C = f.m.cap, px = C / cap, at = (ch: string) => inkBox(glyphs.find(g => g.ch === ch)!);
-    const around = (ch: string, tilt = -8) => { const b = at(ch); return ring((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, (b.x1 - b.x0) / 2 + 8 * px, (b.y1 - b.y0) / 2 + 7 * px, tilt); };
-    const pen = (d: string, cls = '') => `<path class="mk-pen ${cls}" d="${d}"/>`;
-    if (layer === 'under') return i === 1 ? pen(around('g') + around('a', 6)) : i === 3 ? pen(around('o', 10)) : '';
-    if (i === 2) {
-      const left = Math.min(...glyphs.map(g => inkBox(g).x0)), right = Math.max(...glyphs.map(g => inkBox(g).x1));
-      const y = 0.47 * C, from = left + before * px;
-      return pen(line([from, y - 9 * px], [from, y + 9 * px]) + arrow([from, y], [right, y], 0, 14 * px));
-    }
-    if (i === 4) {
-      // up from the h's foot, in the gap before it, into the empty end of the slider's row: upright, and as it leans
-      const b = at('h'), x = b.x0 + 1 * px, y0 = 0.3 * C, top = -2 * C, r = 2.25 * C, a = Math.atan(f.m.slant);
-      const arc = `M${f1(x)} ${f1(y0 - r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(x + r * Math.sin(a))} ${f1(y0 - r * Math.cos(a))}`;
-      return pen(line([x, y0], [x, top]), 'mk-dash') + pen(line([x, y0], [x + f.m.slant * (y0 - top), top]) + arc);
-    }
-    return '';
-  };
   const rows = steps.map(([name, value, , kind], i) => {
     const ctl = kind === 'slider'
       ? `<span class="cn">${name}</span><span class="track"><b style="width:${value}%"></b><i style="left:${value}%"></i></span><b class="cvv">${value}</b>`
       : `<span class="cn">${name}</span><span class="pick${kind === 'card' ? ' card' : ''}">${value}</span>`;
-    const w = word(ps[i], 'Typography', cap, { tight: true, top: 1.06, bot: 0.34, under: (f, _, g) => changed(i, 'under')(f, g), over: changed(i, 'over') });
-    before = w.w;
-    return `<div class="srow2"><div class="ctl2">${ctl}</div>${w.svg}</div>`;
+    return `<div class="srow2"><div class="ctl2">${ctl}</div>${word(ps[i], 'Typography', cap, { tight: true, top: 1.06, bot: 0.34 }).svg}</div>`;
   }).join('');
   return slide(4, `
   ${label('Reshape')}
@@ -209,22 +135,18 @@ async function controls() {
 
 /* ---------- 05 Redraw a letter: its construction grid taken in hand, and its points (the app, from a test server) ---------- */
 function points() {
-  // which way the c's outer circle drags, in and out across its rim (px of the grid screenshot as shown, 700 wide; the
-  // circle's centre at 329, 230, its rim 70 out)
-  const rim = (r: number): Pt => [329 + r * Math.cos(-0.21), 230 + r * Math.sin(-0.21)];
-  const drag = marks(700, 437.5, [arrow(rim(84), rim(50), 0, 12), arrow(rim(84), rim(118), 0, 12)]);
   return slide(5, `
   ${label('Grid &amp; points')}
   <h2>Redraw any letter, <span class="mk">on its grid or point by point.</span></h2>
   <div class="pair">
-    <figure class="shot g1">${pin(1, 56.5, 39)}${pin(2, 38.4, 56.5)}<img src="img/grid.png" alt="">${drag}</figure>
+    <figure class="shot g1">${pin(1, 56.5, 39)}${pin(2, 38.4, 56.5)}<img src="img/grid.png" alt=""></figure>
     <figure class="shot g2">${pin(3, 54.6, 29.6)}${pin(4, 48.1, 4.4)}<img src="img/points.png" alt=""></figure>
   </div>
   ${legend(['Drag the grid&rsquo;s lines and circles', 'Letters built on it change too', 'Or move each point and handle', 'Only c: one letter alone'])}`,
   'Then add texture &rarr;');
 }
 
-/* ---------- 06 Effects: twelve of them, each on a card where it reads well; the three the headline names magnified ---------- */
+/* ---------- 06 Effects: twelve of them, each on a card where it reads well ---------- */
 async function effects() {
   const fx: [string, string, string[]][] = [
     ['Halftone', 'woodtype', ['fill=halftone']], ['Pixels', 'grotesque', ['fill=pixels', 'module=0.25']], ['Rough edges', 'softslab', ['rough=0.8']],
@@ -232,25 +154,10 @@ async function effects() {
     ['Liquid', 'grotesque', ['fill=liquid', 'module=0.2']], ['Lines', 'softslab', ['fill=lines']], ['Shadow', 'softslab', ['fill=shadow']],
     ['Outline', 'grotesque', ['fill=outline']], ['Wireframe', 'fatface', ['fill=wire']], ['Slice', 'didone', ['slice=0.6']]
   ];
-  // the three the headline names, with a loupe beside the word: the spot it shows, as shares of the word's width and
-  // height (cap top 0, baseline 0.78), seen D px across at k times
-  const ZOOM: Record<string, [number, number]> = { Halftone: [0.9, 0.42], Pixels: [0.9, 0.4], 'Rough edges': [0.9, 0.4] };
-  const D = 116, k = 3.2, TW = 304, TH = 168, TOP = 22;
   let tiles = '';
   for (const [name, id, sets] of fx) {
-    const p = await look(id, sets), at = ZOOM[name];
-    if (!at) {
-      tiles += `<div class="fxt"><span class="fxname">${name}</span>${word(p, 'Type', fit(p, 'Type', 74, 240), { tight: true, top: 1.08, bot: 0.3 }).svg}</div>`;
-      continue;
-    }
-    const w = word(p, 'Type', fit(p, 'Type', 74, 140), { tight: true, top: 1.08, bot: 0.3 });
-    const big = w.svg.replace(/width="[\d.]+" height="[\d.]+"/, `width="${f1(w.w * k)}" height="${f1(w.h * k)}"`);
-    const t: Pt = [18 + at[0] * w.w, TOP + (TH - TOP - w.h) / 2 + at[1] * w.h], c: Pt = [TW - 12 - D / 2, TOP + (TH - TOP) / 2];
-    const r = D / 2 / k, dx = c[0] - t[0], dy = c[1] - t[1], l = Math.hypot(dx, dy);
-    const lens = `<span class="loupe" style="left:${f1(c[0] - D / 2)}px;top:${f1(c[1] - D / 2)}px;width:${D}px;height:${D}px">`
-      + `<span style="left:${f1(D / 2 - at[0] * w.w * k)}px;top:${f1(D / 2 - at[1] * w.h * k)}px">${big}</span></span>`;
-    const lead = marks(TW, TH, [ring(t[0], t[1], r, r, 0), line([t[0] + dx / l * r, t[1] + dy / l * r], [c[0] - dx / l * D / 2, c[1] - dy / l * D / 2])], [], false);
-    tiles += `<div class="fxt zoom"><span class="fxname">${name}</span>${w.svg}${lead}${lens}</div>`;
+    const p = await look(id, sets);
+    tiles += `<div class="fxt"><span class="fxname">${name}</span>${word(p, 'Type', fit(p, 'Type', 74, 240), { tight: true, top: 1.08, bot: 0.3 }).svg}</div>`;
   }
   return slide(6, `
   ${label('Effects')}
@@ -346,15 +253,6 @@ svg.w { display: block; }
 .legend li { display: flex; align-items: center; gap: 18px; font-size: 30px; line-height: 1.2; color: var(--ink-2); }
 .legend .pinmark { position: static; margin: 0; flex: none; box-shadow: none; }
 
-/* marks drawn by hand over a slide: arrows, rings and lines in the margin note's red, and their notes */
-.marks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 3; }
-.mk-halo, .mk-pen { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.mk-halo { stroke: var(--surface); stroke-width: 11px; stroke-opacity: .92; }
-.mk-pen { stroke: var(--custom); stroke-width: 4px; }
-.mk-dash { stroke-width: 3px; stroke-dasharray: 2px 9px; }
-.mnote { font-size: 42px; line-height: 1; z-index: 4; transform-origin: 0 50%;
-  text-shadow: 0 0 3px var(--surface), 0 0 6px var(--surface), 0 0 10px var(--surface); }
-
 /* 01 */
 .hook { gap: 40px; }
 .spec { position: relative; border-top: 2px solid var(--ink); }
@@ -418,9 +316,6 @@ svg.w { display: block; }
 .fxgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; flex: none; margin-top: auto; }
 .fxt { height: 168px; position: relative; display: flex; align-items: center; justify-content: center; padding-top: 22px; background: var(--surface); box-shadow: 0 0 0 2px var(--line-2); }
 .fxname { position: absolute; left: 14px; top: 12px; font: 500 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
-.fxt.zoom { justify-content: flex-start; padding-left: 18px; }
-.loupe { position: absolute; z-index: 4; border-radius: 50%; overflow: hidden; background: var(--surface); box-shadow: 0 0 0 4px var(--custom), 0 8px 18px -8px rgba(32,31,29,.45); }
-.loupe > span { position: absolute; display: block; }
 
 /* 07 */
 .lib { position: relative; height: 580px; flex: none; }
