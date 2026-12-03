@@ -166,16 +166,20 @@ async function effects() {
   'Then keep it &rarr;');
 }
 
-/* ---------- 07 Library and export: My designs, and the Export window with a family's weights and italics picked ---------- */
+/* ---------- 07 Library and export: My designs, and the Export window with a family's weights and italics picked; beside
+   the fonts, the window's other files: every letter as an .svg to edit elsewhere, and the design file (.json) that opens
+   again in TypeLab (Open design file…) ---------- */
 function library() {
+  const fmt = (ext: string, what: string) => `<span class="fmt"><b>${ext}</b>${what}</span>`;
   return slide(7, `
   ${label('Library &amp; export')}
   <h2>One library. <span class="mk">Real fonts out.</span></h2>
   <div class="lib">
     <figure class="shot ui">${pin(1, 25.7, 19.5)}<img src="img/library.png" alt=""></figure>
-    <figure class="shot dlg">${pin(2, 10.5, 44)}${pin(3, 98, 33.5)}<img src="img/export.png" alt=""></figure>
+    <figure class="shot dlg">${pin(2, 10.5, 44)}${pin(3, 98, 33.5)}${pin(4, 93, 89.3)}<img src="img/export.png" alt=""></figure>
   </div>
-  ${legend(['Keep your fonts in one library', 'Choose the weights and italics for each family', 'Export .otf fonts, SVG letters or design files'])}`,
+  ${legend(['Keep your fonts in one library', 'Choose the weights and italics for each family', 'Download real .otf fonts to install and type with',
+    `<div class="more"><span>Or download files to keep editing</span>${fmt('.svg', 'Every letter as outlines, to edit in Illustrator or Figma')}${fmt('.json', 'The design file, to open again in TypeLab and keep going')}</div>`])}`,
   'Why I built it &rarr;');
 }
 
@@ -314,7 +318,11 @@ svg.w { display: block; }
 .fxname { position: absolute; left: 14px; top: 12px; font: 500 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
 
 /* 07 */
-.lib { position: relative; height: 640px; flex: none; }
+.lib { position: relative; height: 580px; flex: none; }
+.legend li:has(.more) { align-items: flex-start; }
+.more { display: flex; flex-direction: column; gap: 6px; }
+.fmt { display: grid; grid-template-columns: 74px 1fr; font-size: 24px; line-height: 1.3; color: var(--ink-3); }
+.fmt b { font-weight: 700; color: var(--ink); }
 .lib .ui { position: absolute; left: 0; top: 0; width: 820px; }
 .lib .dlg { position: absolute; right: -14px; bottom: 0; width: 560px; box-shadow: 0 0 0 2px var(--line-2), 0 30px 60px -18px rgba(32,31,29,.5); }
 
